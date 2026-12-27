@@ -1,6 +1,20 @@
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 
+; Windows hides key presses in administrator windows from normal scripts. AutoHotkey's
+; UI Access version sees them without admin rights, so restart with it if it is installed.
+; In Fenstern mit Adminrechten verbirgt Windows Tastendrücke vor normalen Skripten. Die
+; UI-Access-Variante von AutoHotkey sieht sie ohne Adminrechte, daher Neustart damit.
+if !A_IsAdmin && !InStr(A_AhkPath, "_UIA.exe") {
+    uia := RegExReplace(A_AhkPath, "i)\.exe$", "_UIA.exe")
+    if FileExist(uia) {
+        try {
+            Run('"' uia '" /restart "' A_ScriptFullPath '"')
+            ExitApp
+        }
+    }
+}
+
 ; Caps Lock only turns on after the key has been held for this long (seconds).
 ; Caps Lock geht erst an, wenn die Taste so lange gehalten wird:
 HOLD_SECONDS := 1.0

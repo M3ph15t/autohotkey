@@ -28,6 +28,9 @@ you type ends up in capitals.
 
 **Settings:** Change the delay with `HOLD_SECONDS` (in seconds) at the top of the script.
 
+**Administrator windows:** To work there too, the script restarts itself with
+`AutoHotkey64_UIA.exe`. If that file is missing, Caps Lock switches right away in those windows, as usual.
+
 **Known limits:** The script only handles the Caps Lock key. All other keys and modifiers are left
 alone. Tested on Windows 11.
 

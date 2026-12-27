@@ -30,6 +30,9 @@ damit beim Anmelden.
 
 **Einstellung:** Die Verzögerung steht oben im Skript in `HOLD_SECONDS` (in Sekunden).
 
+**Fenster mit Adminrechten:** Damit das Skript auch dort wirkt, startet es sich mit
+`AutoHotkey64_UIA.exe` neu. Fehlt diese Datei, wirkt Caps Lock in solchen Fenstern wie gewohnt sofort.
+
 **Bekannte Grenzen:** Das Skript fängt nur die Caps-Lock-Taste ab. Andere Tasten und
 Modifikatoren bleiben unberührt. Das Verhalten ist auf Windows 11 getestet.
 
