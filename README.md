@@ -1,35 +1,36 @@
-# AutoHotkey-Skripte
+# AutoHotkey scripts
 
-Kleine AutoHotkey-Skripte für den Alltag. Aktuell enthalten:
+**English** · [Deutsch](README.de.md)
 
-| Skript | Zweck |
+Small AutoHotkey scripts for everyday use. Currently included:
+
+| Script | Purpose |
 |---|---|
-| `CapsLockDelay.ahk` | Caps Lock wirkt als Shift, solange die Taste unter einer Sekunde gehalten wird; erst nach einer Sekunde schaltet sie Caps Lock um. |
+| `CapsLockDelay.ahk` | Caps Lock acts as Shift while the key is held for less than a second; only after one second does it turn Caps Lock on. A short press turns it off again. |
 
 ## CapsLockDelay.ahk
 
-**Problem:** Caps Lock wird versehentlich getippt und schaltet die Großschreibung um – das ist
-besonders ärgerlich, wenn man versehentlich die Taste drückt, während man eigentlich Shift
-will.
+**Problem:** It's easy to hit Caps Lock by accident when you meant to press Shift, and everything
+you type ends up in capitals.
 
-**Lösung:** Das Skript fängt die Caps-Lock-Taste ab und verhält sich so:
+**Solution:** The script intercepts the Caps Lock key:
 
-- **Unter 1 Sekunde** (Standard `HOLD_SECONDS := 1.0`): die Taste wirkt als Shift – der Shift
-  bleibt so lange gedrückt, wie die Caps-Lock-Taste gehalten wird.
-- **Ab 1 Sekunde**: der Shift endet, Caps Lock schaltet um (an/aus), mit kurzem Tooltip-Feedback
-  am Mauszeiger.
+- **Under 1 second** (default `HOLD_SECONDS := 1.0`): the key acts as Shift, for as long as you hold
+  it down.
+- **After 1 second**: Shift is released and Caps Lock turns on, with a brief tooltip at the mouse
+  pointer (German on German Windows, otherwise English).
+- **While Caps Lock is on**: any press, however short, turns it off right away.
 
-**Voraussetzungen:** [AutoHotkey v2](https://www.autohotkey.com/) (Skript nutzt `#Requires AutoHotkey v2.0`).
+**Requirements:** [AutoHotkey v2](https://www.autohotkey.com/) (the script uses `#Requires AutoHotkey v2.0`).
 
-**Einrichtung:** Skript in einen Ordner legen und einen Link im Autostart-Ordner
-(`%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup`) darauf anlegen. AutoHotkey startet
-damit beim Anmelden.
+**Setup:** Put the script in a folder and create a shortcut to it in your Startup folder
+(`%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup`). It then starts when you sign in.
 
-**Einstellung:** Die Verzögerung steht oben im Skript in `HOLD_SECONDS` (in Sekunden).
+**Settings:** Change the delay with `HOLD_SECONDS` (in seconds) at the top of the script.
 
-**Bekannte Grenzen:** Das Skript fängt nur die Caps-Lock-Taste ab. Andere Tasten und
-Modifikatoren bleiben unberührt. Das Verhalten ist auf Windows 11 getestet.
+**Known limits:** The script only handles the Caps Lock key. All other keys and modifiers are left
+alone. Tested on Windows 11.
 
-## Lizenz
+## License
 
-MIT, siehe [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
