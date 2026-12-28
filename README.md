@@ -7,6 +7,7 @@ Small AutoHotkey scripts for everyday use. Currently included:
 | Script | Purpose |
 |---|---|
 | `CapsLockDelay.ahk` | Caps Lock acts as Shift while the key is held for less than a second; only after one second does it turn Caps Lock on. A short press turns it off again. |
+| `linux/keyd.conf` | The same for Linux, as a [keyd](https://github.com/rvaiya/keyd) rule, see [Linux](#linux). |
 
 ## CapsLockDelay.ahk
 
@@ -33,6 +34,40 @@ you type ends up in capitals.
 
 **Known limits:** The script only handles the Caps Lock key. All other keys and modifiers are left
 alone. Tested on Windows 11.
+
+## Linux
+
+`linux/keyd.conf` does the same on Linux with [keyd](https://github.com/rvaiya/keyd). keyd works
+below the desktop, so the rule applies in every program, including those running as root. Tested with
+keyd 2.6.0 on KDE Plasma 6 (Wayland).
+
+1. Install keyd, on Arch Linux with `sudo pacman -S keyd`.
+2. Copy the rule. If you already have an `/etc/keyd/default.conf`, only add the `capslock` line to its
+   `[main]` section instead:
+
+   ```sh
+   sudo install -Dm644 linux/keyd.conf /etc/keyd/default.conf
+   sudo systemctl enable keyd
+   sudo systemctl restart keyd
+   ```
+
+3. Turn on the keyboard option **Shift cancels Caps Lock** (`shift:breaks_caps`). In KDE it is in the
+   keyboard settings under "Compatibility options". Without it, a short press does not turn Caps Lock
+   off.
+
+**Settings:** The delay is the `1000` (milliseconds) in the `capslock` line. Run `sudo keyd reload`
+after changing it.
+
+**If the keyboard hangs:** Backspace + Escape + Enter stops keyd.
+
+**Differences from Windows:**
+
+- A short press turns Caps Lock off when you release the key, not when you press it.
+- The normal Shift keys turn Caps Lock off, too.
+- If you type while holding the key, it stays Shift, even after one second.
+- There is no tooltip.
+- Caps Lock plus mouse click: Shift is only sent once keyd sees the click, so the first click may
+  arrive without Shift.
 
 ## License
 

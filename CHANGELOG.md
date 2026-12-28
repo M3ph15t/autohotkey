@@ -1,5 +1,15 @@
 # Changelog / Änderungen
 
+## 28.12.2026
+
+**English**
+
+- New: `linux/keyd.conf` brings the Caps Lock rule to Linux, using keyd. Setup and differences from Windows are in the README.
+
+**Deutsch**
+
+- Neu: `linux/keyd.conf` bringt die Caps-Lock-Regel mit keyd auf Linux. Einrichtung und Unterschiede zu Windows stehen in der Anleitung.
+
 ## 27.12.2026
 
 **English**
